@@ -12,212 +12,110 @@
 
   <title>Uralbek UZ | App</title>
 
-  <link rel="stylesheet" href="style.css">
+  
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
+ 
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#222;transition:.2s}
+header{height:60px;background:#fff;display:flex;align-items:center;
+justify-content:space-between;padding:0 20px;position:fixed;
+top:0;left:0;right:0;z-index:5;border-bottom:1px solid #ddd}
+.logo{font-size:21px;font-weight:bold}
+.menu{display:none;border:0;background:none;font-size:25px;cursor:pointer}
+.theme{border:0;background:none;font-size:21px;cursor:pointer}
+.sidebar{position:fixed;top:60px;bottom:0;left:0;width:250px;
+background:#fff;border-right:1px solid #ddd;padding:15px;z-index:6}
+.side-theme{display:none;margin-bottom:15px}
+.sidebar a{display:block;padding:13px;color:inherit;text-decoration:none;
+border-radius:6px}
+.sidebar a:hover{background:#e9edf5}
+main{margin-left:250px;padding:85px 25px 25px;min-height:100vh}
+.content{min-height:65vh}
+footer{margin-left:250px;padding:20px;text-align:center;
+background:#fff;border-top:1px solid #ddd}
+.overlay{display:none}
 
-    <div class="header-left">
+/* Dark mode */
+body.dark{background:#151923;color:#eee}
+.dark header,.dark .sidebar,.dark footer{background:#202633;color:#eee;border-color:#353e50}
+.dark .sidebar a:hover{background:#354052}
 
-      <button
-        class="menu-btn"
-        id="menuBtn"
-        aria-label="Menyuni ochish"
-        aria-expanded="false"
-        aria-controls="sidebar"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+/* Tablet and mobile */
+@media(max-width:991px){
+ .menu{display:block}
+ .sidebar{top:0;transform:translateX(-100%);transition:.25s;
+ width:270px;z-index:10}
+ .sidebar.open{transform:translateX(0)}
+ .side-theme{display:block}
+ header .theme{display:none}
+ main,footer{margin-left:0}
+ .overlay.show{display:block;position:fixed;inset:0;
+ background:#0008;z-index:8}
+}
+</style>
 
-      <a href="/" class="brand">
-        URALBEK <span>UZ</span>
-      </a>
+<header>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+ <div class="logo">URALBEK UZ</div>
+ <button class="theme" onclick="toggleTheme()">🌙</button>
+</header>
 
-    </div>
+<aside class="sidebar" id="sidebar">
+ <div class="side-theme">
+  <button class="theme" onclick="toggleTheme()">🌙 / ☀️ Mavzu</button>
+ </div>
+ <nav>
+  <a href="/">Bosh sahifa</a>
+  <a href="/adabiyot">Adabiyot</a>
+  <a href="/tilshunoslik">Tilshunoslik</a>
+  <a href="/aniq">Aniq fanlar</a>
+  <a href="/gumanitar">Gumanitar fanlar</a>
+  <a href="/tabiiy">Tabiiy fanlar</a>
+ </nav>
+</aside>
 
-    <!-- Desktop theme button -->
-    <div class="header-right">
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
-      <button
-        class="theme-btn desktop-theme"
-        id="desktopTheme"
-        aria-label="Tun va kun mavzusini almashtirish"
-      >
-        <span class="theme-icon">☾</span>
-      </button>
+<main>
+ <div class="content">
+  <h2>Bosh sahifa</h2>
+  <p>Veb sahifa asosiy mazmuni shu yerda joylashadi.</p>
+ </div>
+</main>
 
-    </div>
+<footer>
+ © 2026 URALBEK UZ. Barcha huquqlar himoyalangan.
+</footer>
 
-  </header>
+<script>
+const sidebar=document.getElementById('sidebar');
+const overlay=document.getElementById('overlay');
 
+function toggleMenu(){
+ sidebar.classList.toggle('open');
+ overlay.classList.toggle('show');
+}
+function closeMenu(){
+ sidebar.classList.remove('open');
+ overlay.classList.remove('show');
+}
+function toggleTheme(){
+ document.body.classList.toggle('dark');
+ localStorage.setItem('theme',
+ document.body.classList.contains('dark')?'dark':'light');
+}
+if(localStorage.getItem('theme')==='dark')
+ document.body.classList.add('dark');
 
-  <!-- SIDEBAR OVERLAY -->
-  <div class="overlay" id="overlay"></div>
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeMenu();
+});
+</script>
 
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar" aria-hidden="true">
-
-    <div class="sidebar-top">
-
-      <div class="sidebar-brand">
-        <span class="brand-symbol">U</span>
-
-        <div>
-          <strong>URALBEK UZ</strong>
-          <small>Applications Platform</small>
-        </div>
-      </div>
-
-    </div>
-
-
-    <nav class="sidebar-nav">
-
-      <p class="nav-label">ASOSIY</p>
-
-      <a href="/" class="nav-link active">
-        <span class="nav-icon">⌂</span>
-        <span>Bosh sahifa</span>
-      </a>
-
-      <a href="/tools/" class="nav-link">
-        <span class="nav-icon">⚙</span>
-        <span>Onlayn vositalar</span>
-      </a>
-
-      <a href="/calculators/" class="nav-link">
-        <span class="nav-icon">▦</span>
-        <span>Kalkulyatorlar</span>
-      </a>
-
-      <a href="/converters/" class="nav-link">
-        <span class="nav-icon">⇄</span>
-        <span>Konvertorlar</span>
-      </a>
-
-      <a href="/documents/" class="nav-link">
-        <span class="nav-icon">▤</span>
-        <span>Hujjatlar</span>
-      </a>
-
-
-      <p class="nav-label">TEXNOLOGIYA</p>
-
-      <a href="/developer/" class="nav-link">
-        <span class="nav-icon">&lt;/&gt;</span>
-        <span>Dasturlash</span>
-      </a>
-
-      <a href="/science/" class="nav-link">
-        <span class="nav-icon">⌬</span>
-        <span>Ilmiy vositalar</span>
-      </a>
-
-      <a href="/language/" class="nav-link">
-        <span class="nav-icon">文</span>
-        <span>Til xizmatlari</span>
-      </a>
-
-
-      <p class="nav-label">BOSHQA</p>
-
-      <a href="/education/" class="nav-link">
-        <span class="nav-icon">▣</span>
-        <span>Ta'lim</span>
-      </a>
-
-      <a href="/about/" class="nav-link">
-        <span class="nav-icon">ⓘ</span>
-        <span>Loyiha haqida</span>
-      </a>
-
-    </nav>
-
-
-    <!-- Mobile and tablet theme button -->
-    <div class="sidebar-bottom">
-
-      <button class="theme-btn sidebar-theme" id="sidebarTheme">
-        <span class="theme-icon">☾</span>
-        <span class="theme-text">Tungi rejim</span>
-      </button>
-
-      <div class="sidebar-footer">
-        <span>© 2026 Uralbek UZ</span>
-        <small>Universal Digital Platform</small>
-      </div>
-
-    </div>
-
-  </aside>
-
-
-  <!-- MAIN CONTENT -->
-  <main class="main-content" id="mainContent">
-
-    <section class="welcome">
-
-      <span class="welcome-label">UNIVERSAL DIGITAL PLATFORM</span>
-
-      <h1>Uralbek UZ Applications</h1>
-
-      <p>
-        Barcha foydali onlayn vositalar va raqamli xizmatlar
-        yagona platformada.
-      </p>
-
-      <div class="welcome-actions">
-        <a href="/tools/" class="primary-btn">
-          Xizmatlarni ko'rish →
-        </a>
-      </div>
-
-    </section>
-
-    <section class="content-section">
-
-      <h2>Asosiy yo'nalishlar</h2>
-
-      <div class="cards">
-
-        <a href="/calculators/" class="service-card">
-          <span>▦</span>
-          <h3>Kalkulyatorlar</h3>
-          <p>Matematik hisob-kitoblar.</p>
-        </a>
-
-        <a href="/converters/" class="service-card">
-          <span>⇄</span>
-          <h3>Konvertorlar</h3>
-          <p>Birlik va formatlarni o'zgartirish.</p>
-        </a>
-
-        <a href="/developer/" class="service-card">
-          <span>&lt;/&gt;</span>
-          <h3>Dasturlash</h3>
-          <p>Dasturchilar uchun vositalar.</p>
-        </a>
-
-        <a href="/science/" class="service-card">
-          <span>⌬</span>
-          <h3>Ilmiy vositalar</h3>
-          <p>Fan va tadqiqot xizmatlari.</p>
-        </a>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <script src="script.js"></script>
-
+ 
 </body>
 </html>
