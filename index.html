@@ -13,60 +13,62 @@
   <title>Uralbek UZ | App</title>
 
   
-</head>
+</head><body>
 
-<body>
 
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#222;transition:.2s}
-header{height:60px;background:#fff;display:flex;align-items:center;
-justify-content:space-between;padding:0 20px;position:fixed;
-top:0;left:0;right:0;z-index:5;border-bottom:1px solid #ddd}
-.logo{font-size:21px;font-weight:bold}
-.menu{display:none;border:0;background:none;font-size:25px;cursor:pointer}
-.theme{border:0;background:none;font-size:21px;cursor:pointer}
+body{margin:0;font:16px Arial;background:#f4f5f9;color:#222}
+header{height:60px;position:fixed;top:0;left:0;right:0;
+display:flex;align-items:center;gap:18px;padding:0 20px;
+background:white;border-bottom:1px solid #ddd;z-index:5}
+.logo{font-size:23px;font-weight:bold}
+button{border:0;background:none;color:inherit;cursor:pointer}
+.menu{display:none;font-size:30px;padding:0}
+.theme{font-size:23px}
+.head-theme{margin-left:auto}
 .sidebar{position:fixed;top:60px;bottom:0;left:0;width:250px;
-background:#fff;border-right:1px solid #ddd;padding:15px;z-index:6}
+padding:15px;background:white;border-right:1px solid #ddd}
 .side-theme{display:none;margin-bottom:15px}
-.sidebar a{display:block;padding:13px;color:inherit;text-decoration:none;
-border-radius:6px}
+.sidebar a{display:block;padding:13px 12px;text-decoration:none;
+color:inherit;border-radius:6px}
 .sidebar a:hover{background:#e9edf5}
-main{margin-left:250px;padding:85px 25px 25px;min-height:100vh}
-.content{min-height:65vh}
+main{margin:60px 0 0 250px;padding:30px 25px;
+min-height:calc(100vh - 120px)}
 footer{margin-left:250px;padding:20px;text-align:center;
-background:#fff;border-top:1px solid #ddd}
-.overlay{display:none}
+background:white;border-top:1px solid #ddd}
 
-/* Dark mode */
+/* Dark */
 body.dark{background:#151923;color:#eee}
-.dark header,.dark .sidebar,.dark footer{background:#202633;color:#eee;border-color:#353e50}
+.dark header,.dark .sidebar,.dark footer{
+background:#202633;border-color:#353e50}
 .dark .sidebar a:hover{background:#354052}
 
-/* Tablet and mobile */
+/* Mobile + tablet */
+.overlay{display:none}
 @media(max-width:991px){
  .menu{display:block}
- .sidebar{top:0;transform:translateX(-100%);transition:.25s;
- width:270px;z-index:10}
- .sidebar.open{transform:translateX(0)}
+ .head-theme{display:none}
  .side-theme{display:block}
- header .theme{display:none}
- main,footer{margin-left:0}
- .overlay.show{display:block;position:fixed;inset:0;
+ .sidebar{z-index:10;width:75%;max-width:300px;
+ transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .overlay.show{display:block;position:fixed;inset:60px 0 0;
  background:#0008;z-index:8}
+ main,footer{margin-left:0}
 }
 </style>
 
 <header>
- <button class="menu" onclick="toggleMenu()">☰</button>
+ <button class="menu" onclick="menu()">☰</button>
  <div class="logo">URALBEK UZ</div>
- <button class="theme" onclick="toggleTheme()">🌙</button>
+ <button class="theme head-theme" onclick="dark()">🌙</button>
 </header>
 
 <aside class="sidebar" id="sidebar">
  <div class="side-theme">
-  <button class="theme" onclick="toggleTheme()">🌙 / ☀️ Mavzu</button>
+  <button class="theme" onclick="dark()">🌙</button>
  </div>
  <nav>
   <a href="/">Bosh sahifa</a>
@@ -81,23 +83,8 @@ body.dark{background:#151923;color:#eee}
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
 <main>
- <div class="">
-  <h2>Bosh sahifa</h2>
-  <p>Veb sahifa asosiy mazmuni shu yerda joylashadi.</p>
-  
-  <br><br><br><br><br><br><br><br><br><br><br><br>
-  
-  <p>Veb sahifa asosiy mazmuni shu yerda joylashadi.</p>
-  
-  <br><br><br><br><br><br><br><br><br><br><br><br>
-  
-  <p>Veb sahifa asosiy mazmuni shu yerda joylashadi.</p>
-  
-  <br><br><br><br><br><br><br><br><br><br><br><br>
-  
-  <p>Veb sahifa asosiy mazmuni shu yerda joylashadi.</p>
-  
- </div>
+ <h1>Bosh sahifa</h1>
+ <p>Veb sahifa asosiy mazmuni shu yerda joylashadi.</p>
 </main>
 
 <footer>
@@ -105,24 +92,30 @@ body.dark{background:#151923;color:#eee}
 </footer>
 
 <script>
-const sidebar=document.getElementById('sidebar');
-const overlay=document.getElementById('overlay');
+const s=document.getElementById('sidebar'),
+o=document.getElementById('overlay');
 
-function toggleMenu(){
- sidebar.classList.toggle('open');
- overlay.classList.toggle('show');
+function menu(){
+ s.classList.toggle('open');
+ o.classList.toggle('show');
 }
 function closeMenu(){
- sidebar.classList.remove('open');
- overlay.classList.remove('show');
+ s.classList.remove('open');
+ o.classList.remove('show');
 }
-function toggleTheme(){
+function dark(){
  document.body.classList.toggle('dark');
  localStorage.setItem('theme',
  document.body.classList.contains('dark')?'dark':'light');
+ updateIcons();
+}
+function updateIcons(){
+ let icon=document.body.classList.contains('dark')?'☀️':'🌙';
+ document.querySelectorAll('.theme').forEach(b=>b.textContent=icon);
 }
 if(localStorage.getItem('theme')==='dark')
  document.body.classList.add('dark');
+updateIcons();
 
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeMenu();
