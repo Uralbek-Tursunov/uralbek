@@ -1,0 +1,539 @@
+
+/* =================================
+   1. THEME VARIABLES
+================================= */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-hover: #f0f4fa;
+  --text: #172033;
+  --muted: #778399;
+  --border: #e7ebf2;
+  --primary: #2563eb;
+  --primary-soft: #edf3ff;
+  --shadow: 0 8px 30px rgba(0,0,0,.08);
+
+  --header-height: 64px;
+  --sidebar-width: 280px;
+}
+
+body.dark {
+  color-scheme: dark;
+
+  --bg: #101827;
+  --surface: #192437;
+  --surface-hover: #243249;
+  --text: #edf2f9;
+  --muted: #9ba9bc;
+  --border: #2d3b50;
+  --primary: #70a5ff;
+  --primary-soft: #263b5b;
+  --shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+
+
+/* =================================
+   2. RESET
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 15px);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  transition: background .2s, color .2s;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* =================================
+   3. HEADER
+================================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 22px;
+
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+
+/* =================================
+   4. MENU BUTTON
+================================= */
+
+.menu-btn {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+}
+
+.menu-btn:hover {
+  background: var(--surface-hover);
+}
+
+.menu-btn span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  border-radius: 5px;
+  background: var(--text);
+  transition: transform .25s, opacity .2s;
+}
+
+/* Hamburger -> X */
+
+.menu-btn.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =================================
+   5. THEME BUTTON
+================================= */
+
+.theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 13px;
+
+  color: var(--text);
+  background: var(--surface-hover);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.theme-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.theme-btn:hover {
+  border-color: var(--primary);
+}
+
+
+/* =================================
+   6. SIDEBAR
+================================= */
+
+.sidebar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+
+  width: var(--sidebar-width);
+  z-index: 1200;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+
+  transform: translateX(-100%);
+  transition: transform .28s ease;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+
+/* Sidebar header */
+
+.sidebar-top {
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-symbol {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--primary-soft);
+  color: var(--primary);
+
+  font-size: 23px;
+  font-weight: bold;
+  border-radius: 12px;
+}
+
+.sidebar-brand strong {
+  display: block;
+  font-size: 14px;
+}
+
+.sidebar-brand small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+
+/* Sidebar navigation */
+
+.sidebar-nav {
+  flex: 1;
+  padding: 18px 12px;
+}
+
+.nav-label {
+  padding: 18px 12px 9px;
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 44px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+
+  color: var(--muted);
+  font-size: 14px;
+
+  border-radius: 9px;
+  transition: .2s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.nav-link.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 18px;
+}
+
+
+/* Sidebar bottom */
+
+.sidebar-bottom {
+  padding: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-theme {
+  width: 100%;
+  justify-content: flex-start;
+  border: none;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin-top: 18px;
+  padding: 10px 5px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sidebar-footer small {
+  font-size: 10px;
+}
+
+
+/* =================================
+   7. OVERLAY
+================================= */
+
+.overlay {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+
+  z-index: 1100;
+
+  background: rgba(0,0,0,.45);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity .25s, visibility .25s;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* =================================
+   8. MAIN CONTENT
+================================= */
+
+.main-content {
+  min-height: 100vh;
+  padding: calc(var(--header-height) + 35px) 25px 40px;
+}
+
+.welcome {
+  max-width: 1000px;
+  margin: 25px auto 45px;
+  padding: 45px 35px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.welcome-label {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.welcome h1 {
+  margin: 15px 0;
+  font-size: clamp(25px, 4vw, 38px);
+}
+
+.welcome p {
+  max-width: 600px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.welcome-actions {
+  margin-top: 25px;
+}
+
+.primary-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  color: white;
+  background: #2563eb;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.content-section {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.content-section h2 {
+  margin-bottom: 20px;
+  font-size: 21px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  display: block;
+  padding: 22px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  transition: .2s;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.service-card > span {
+  color: var(--primary);
+  font-size: 27px;
+}
+
+.service-card h3 {
+  margin: 15px 0 8px;
+  font-size: 16px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* =================================
+   9. RESPONSIVE
+================================= */
+
+/* Mobile + Tablet */
+
+@media (max-width: 992px) {
+
+  .desktop-theme {
+    display: none;
+  }
+
+  .sidebar-theme {
+    display: flex;
+  }
+
+}
+
+/* Desktop */
+
+@media (min-width: 993px) {
+
+  .desktop-theme {
+    display: flex;
+  }
+
+  .sidebar-theme {
+    display: none;
+  }
+
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+
+  .header {
+    padding: 0 14px;
+  }
+
+  .main-content {
+    padding: calc(var(--header-height) + 20px) 14px 30px;
+  }
+
+  .welcome {
+    padding: 28px 20px;
+    margin-top: 15px;
+  }
+
+  .welcome h1 {
+    font-size: 25px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    width: min(290px, 85vw);
+  }
+
+}
+
+/* Tablet */
+
+@media (min-width: 601px) and (max-width: 992px) {
+
+  .sidebar {
+    width: 290px;
+  }
+
+}
