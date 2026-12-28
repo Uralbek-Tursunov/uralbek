@@ -1,13 +1,223 @@
+<!-- <title>Urqlbek UZ | Application</title> -->
+
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Urqlbek UZ | Application</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Uralbek UZ — universal onlayn xizmatlar platformasi.">
 
-</head><body>
+  <title>Uralbek UZ | App</title>
 
-<h1>Bosh sahifa</h1>
-<h5 class="">Maxfiy so‘z</h5>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <div class="header-left">
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Menyuni ochish"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="/" class="brand">
+        URALBEK <span>UZ</span>
+      </a>
+
+    </div>
+
+    <!-- Desktop theme button -->
+    <div class="header-right">
+
+      <button
+        class="theme-btn desktop-theme"
+        id="desktopTheme"
+        aria-label="Tun va kun mavzusini almashtirish"
+      >
+        <span class="theme-icon">☾</span>
+      </button>
+
+    </div>
+
+  </header>
 
 
-</body></html>
+  <!-- SIDEBAR OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-hidden="true">
+
+    <div class="sidebar-top">
+
+      <div class="sidebar-brand">
+        <span class="brand-symbol">U</span>
+
+        <div>
+          <strong>URALBEK UZ</strong>
+          <small>Applications Platform</small>
+        </div>
+      </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+      <p class="nav-label">ASOSIY</p>
+
+      <a href="/" class="nav-link active">
+        <span class="nav-icon">⌂</span>
+        <span>Bosh sahifa</span>
+      </a>
+
+      <a href="/tools/" class="nav-link">
+        <span class="nav-icon">⚙</span>
+        <span>Onlayn vositalar</span>
+      </a>
+
+      <a href="/calculators/" class="nav-link">
+        <span class="nav-icon">▦</span>
+        <span>Kalkulyatorlar</span>
+      </a>
+
+      <a href="/converters/" class="nav-link">
+        <span class="nav-icon">⇄</span>
+        <span>Konvertorlar</span>
+      </a>
+
+      <a href="/documents/" class="nav-link">
+        <span class="nav-icon">▤</span>
+        <span>Hujjatlar</span>
+      </a>
+
+
+      <p class="nav-label">TEXNOLOGIYA</p>
+
+      <a href="/developer/" class="nav-link">
+        <span class="nav-icon">&lt;/&gt;</span>
+        <span>Dasturlash</span>
+      </a>
+
+      <a href="/science/" class="nav-link">
+        <span class="nav-icon">⌬</span>
+        <span>Ilmiy vositalar</span>
+      </a>
+
+      <a href="/language/" class="nav-link">
+        <span class="nav-icon">文</span>
+        <span>Til xizmatlari</span>
+      </a>
+
+
+      <p class="nav-label">BOSHQA</p>
+
+      <a href="/education/" class="nav-link">
+        <span class="nav-icon">▣</span>
+        <span>Ta'lim</span>
+      </a>
+
+      <a href="/about/" class="nav-link">
+        <span class="nav-icon">ⓘ</span>
+        <span>Loyiha haqida</span>
+      </a>
+
+    </nav>
+
+
+    <!-- Mobile and tablet theme button -->
+    <div class="sidebar-bottom">
+
+      <button class="theme-btn sidebar-theme" id="sidebarTheme">
+        <span class="theme-icon">☾</span>
+        <span class="theme-text">Tungi rejim</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <span>© 2026 Uralbek UZ</span>
+        <small>Universal Digital Platform</small>
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <section class="welcome">
+
+      <span class="welcome-label">UNIVERSAL DIGITAL PLATFORM</span>
+
+      <h1>Uralbek UZ Applications</h1>
+
+      <p>
+        Barcha foydali onlayn vositalar va raqamli xizmatlar
+        yagona platformada.
+      </p>
+
+      <div class="welcome-actions">
+        <a href="/tools/" class="primary-btn">
+          Xizmatlarni ko'rish →
+        </a>
+      </div>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Asosiy yo'nalishlar</h2>
+
+      <div class="cards">
+
+        <a href="/calculators/" class="service-card">
+          <span>▦</span>
+          <h3>Kalkulyatorlar</h3>
+          <p>Matematik hisob-kitoblar.</p>
+        </a>
+
+        <a href="/converters/" class="service-card">
+          <span>⇄</span>
+          <h3>Konvertorlar</h3>
+          <p>Birlik va formatlarni o'zgartirish.</p>
+        </a>
+
+        <a href="/developer/" class="service-card">
+          <span>&lt;/&gt;</span>
+          <h3>Dasturlash</h3>
+          <p>Dasturchilar uchun vositalar.</p>
+        </a>
+
+        <a href="/science/" class="service-card">
+          <span>⌬</span>
+          <h3>Ilmiy vositalar</h3>
+          <p>Fan va tadqiqot xizmatlari.</p>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
