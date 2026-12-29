@@ -1,0 +1,117 @@
+```html
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uralbek App</title>
+    <style>
+        /* CSS O'zgaruvchilari (Themes) */
+        :root[data-theme="light"] {
+            --bg-color: #f4f6f8;
+            --surface-color: #ffffff;
+            --text-color: #212529;
+            --text-muted: #6c757d;
+            --primary-color: #0d6efd;
+            --border-color: #dee2e6;
+            --sidebar-width: 240px;
+            --header-height: 60px;
+        }
+
+        :root[data-theme="dark"] {
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --primary-color: #3d8bfd;
+            --border-color: #2d2d2d;
+            --sidebar-width: 240px;
+            --header-height: 60px;
+        }
+
+• {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 12px; /* Barcha yozuvlar va belgilar uchun 12px */
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER - Yuqoriga qadalgan va chetlarda bo'shliqsiz */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 15px !important; /* Logotip yozuvi aniq 15px */
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text-color);
+            display: none; /* Desktopda ko'rinmaydi */
+        }
+
+        /* Desktop uchun Headerdagi Dark Mode tugmasi */
+        .desktop-theme-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Mobil uchun Sidebar ichidagi Dark Mode tugmasi (Aslida yashirin) */
+        .mobile-theme-btn {
+            display: none;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            margin-bottom: 12px;
+        }
+
+        /* ASOSIY LAYOUT (Header ostidan boshlanadi) */
+        .app-container {
+            display: flex;
+            margin-top: var(--header-height);
+            flex: 1;
+            position: relative;
+        }
+        
+        
