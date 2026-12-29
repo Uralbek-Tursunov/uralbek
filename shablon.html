@@ -114,4 +114,182 @@
             position: relative;
         }
         
-        
+        /* SIDEBAR */
+        aside {
+            width: var(--sidebar-width);
+            background-color: var(--surface-color);
+            border-right: 1px solid var(--border-color);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: sticky;
+            top: var(--header-height);
+            height: calc(100vh - var(--header-height));
+            overflow-y: auto;
+            z-index: 99;
+        }
+
+        aside a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        aside a:hover, aside a.active {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .content-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 6px;
+        }
+
+        .content-card h2 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            padding: 16px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* MOBIL VA PLANSHETLAR UCHUN (1024px dan pastda) */
+        @media (max-width: 1024px) {
+            .menu-toggle {
+                display: block; /* Mobil menyu tugmasi chiqadi */
+            }
+
+            .desktop-theme-btn {
+                display: none; /* Headerdagi tugma yashirinadi */
+            }
+
+            .mobile-theme-btn {
+                display: block; /* Sidebardagi tugma chiqadi */
+            }
+
+            /* Sidebar headerdan pastda ochiladi va headerni yopmaydi */
+            aside {
+                position: fixed;
+                left: -240px;
+                top: var(--header-height);
+                height: calc(100vh - var(--header-height));
+                transition: left 0.3s ease;
+            }
+
+            aside.open {
+                left: 0;
+            }
+
+            /* Orqa fonni qoraytirish uchun */
+            .overlay {
+                display: none;
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                height: calc(100vh - var(--header-height));
+                background: rgba(0,0,0,0.4);
+                z-index: 98;
+            }
+
+            .overlay.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header (Yuqoriga qadalgan, chetlarda bo'shliqsiz) -->
+    <header>
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="logo">Uralbek App</div>
+        </div>
+        <!-- Desktop versiya uchun dark mode tugmasi -->
+        <button class="desktop-theme-btn" onclick="toggleTheme()">🌓 Rejim</button>
+    </header>
+
+    <!-- Mobil uchun qoraytirilgan fon -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <!-- Mobil versiya uchun sidebardan joy olgan dark mode tugmasi -->
+            <button class="mobile-theme-btn" onclick="toggleTheme()">🌓 Rejimni o'zgartirish</button>
+            
+            <a href="#" class="active">📊 Dashboard</a>
+            <a href="#">👥 Foydalanuvchilar</a>
+            <a href="#">📦 Mahsulotlar</a>
+            <a href="#">⚙️ Sozlamalar</a>
+            <a href="#">📞 Aloqa</a>
+        </aside>
+
+        <!-- Asosiy kontent qismi -->
+        <main>
+            <div class="content-card">
+                <h2>Xush kelibsiz!</h2>
+                <p>Bu sahifa barcha talablar asosida juda sodda va toza qilib tuzildi. Sidebar desktopda doim ko'rinib turadi, mobil versiyada esa header ostidan ochiladi.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Statistika ma'lumotlari</h2>
+                <p>Barcha shriftlar va belgilar 12px hajmda, logotip esa 15px qilib belgilandi.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Uralbek App. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        // Light / Dark mode funksiyasi
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Saqlangan rejimni yuklash
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // Mobil sidebar ochish/yopish
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
+```
